@@ -4,19 +4,19 @@ import { colors, radius, space } from '../theme';
 
 interface ChipProps {
   label: string;
-  selected?: boolean;
+  active?: boolean;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
 }
 
 // Small toggle chip, e.g. for filter tags or sort options
-export default function Chip({ label, selected = false, onPress, style }: ChipProps) {
+export default function Chip({ label, active = false, onPress, style }: ChipProps) {
   return (
     <Pressable
       onPress={onPress}
-      style={[styles.chip, selected && styles.selected, style]}
+      style={[styles.chip, active && styles.selected, style]}
     >
-      <Text style={[styles.text, selected && styles.textSelected]}>{label}</Text>
+      <Text style={[styles.text, active && styles.textSelected]}>{label}</Text>
     </Pressable>
   );
 }
