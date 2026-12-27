@@ -8,7 +8,6 @@ export default function ProfileScreen() {
   return (
     <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.container}>
       <Text style={styles.title}>Lịch đặt bàn</Text>
-                      <Text>{JSON.stringify(bookings)}</Text>
       {bookings.length === 0 && <Text style={styles.empty}>Chưa có lịch đặt nào.</Text>}
       {bookings.map((b) => (
         <View key={b.id} style={styles.card}>
